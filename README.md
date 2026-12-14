@@ -13,6 +13,8 @@ CSP `<meta>` tag blocks them, so every style lives in `css/site.css`).
 | `/` | `index.html` (landing page) |
 | `/beta/` | `beta/index.html` (how to join the beta; **hidden and `noindex` until stage 2**, see below) |
 | `/support/` | `support/index.html` |
+| `/es/` | `es/index.html` (Spanish home) |
+| `/es/soporte/` | `es/soporte/index.html` (Spanish support) |
 | `/privacy/` | `privacy/index.html` (**permanent URL: never move it once it is in a store form**) |
 | `/privacy-policy/` | `privacy-policy/index.html` (redirects to `/privacy/`) |
 | not found | `404.html` |
@@ -22,10 +24,12 @@ Images are in `img/` (self-hosted WebP screenshots). There is no `og:image` yet:
 ## Navigation and footer lists
 
 Every page repeats the same header and footer markup (there is no build step), so a change to the links is a find and
-replace across the six HTML files. The lists:
+replace across the eight HTML files. The lists:
 
 - **Header (desktop nav and phone menu, same links in both):** Home, Beta, Support, Privacy. The current page has
   `aria-current="page"`. Only the Home page also shows the "Coming soon" pill.
+  Home and Support also link to their other-language page ("Español" / "English"); the Spanish pages use Inicio, Soporte,
+  Privacidad, do not link to Beta, and point at the English privacy policy.
 - **Footer links (the current page's own link is left out):** Join the beta, Support, Privacy policy.
 
 ### Stage 1 and stage 2 for the Beta page
@@ -36,6 +40,17 @@ replace across the six HTML files. The lists:
   (text "Become a tester on Google Play" and "Open the invite in TestFlight"), remove the `noindex` line, add "Beta" to the
   header nav (and the phone menu) and "Join the beta" to the footers, and add `/beta/` to `sitemap.xml`.
   Check: `grep -rnE "\[[A-Z][A-Z ,.-]+\]" --include="*.html" .` must find nothing.
+
+## Two languages
+
+A change to Home or Support needs making in both languages. Each pair carries `hreflang` links to the other, with the
+English page as `x-default`.
+
+## After launch
+
+- Swap the "Coming soon" / "Próximamente" blocks for the official store badges, and retire `/beta/`.
+- When the Android beta ends, delete the testers' email addresses, as the policy says, and then take the beta sentence
+  out of the policy.
 
 ## The base URL lives in these places
 

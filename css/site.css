@@ -129,7 +129,11 @@ mark {
 .brand:hover { color: var(--pink); }
 .brand-mark { display: block; flex: none; width: 40px; height: 40px; border-radius: 9px; box-shadow: 0 0 0 2px var(--border); }
 
-.nav-desktop { display: none; align-items: center; gap: 32px; }
+.nav-desktop { display: none; align-items: center; gap: 20px; }
+@media (min-width: 960px) { .nav-desktop { gap: 32px; } }
+/* Nothing in the header may break mid-word; on tablets the pill makes way for the links. */
+.brand, .nav-desktop a, .pill { white-space: nowrap; }
+@media (max-width: 959px) { .nav-desktop .pill { display: none; } }
 .nav-desktop a {
   display: inline-flex;
   align-items: center;
@@ -400,6 +404,10 @@ mark {
   .shot:nth-child(3) { margin-top: 170px; }
 }
 
+/* Spanish headlines are longer words, so they start and stop smaller. */
+html[lang="es"] .home-h1 { font-size: clamp(48px, 14vw, 60px); }
+@media (min-width: 720px) { html[lang="es"] .home-h1 { font-size: clamp(64px, 7.6vw, 96px); } }
+
 /* ---------- Home: chord strip ---------- */
 
 .strip {
@@ -423,6 +431,18 @@ mark {
 .strip-list .hide-phone { display: none; }
 @media (min-width: 720px) { .strip-list .hide-phone { display: inline; } }
 
+/* ---------- Home: listen or play ---------- */
+
+.modes { display: grid; gap: 20px; margin-top: 32px; }
+@media (min-width: 720px) { .modes { grid-template-columns: 1fr 1fr; gap: 32px; } }
+.mode { border-top: 6px solid currentColor; padding: 28px 24px; }
+@media (min-width: 720px) { .mode { padding: 40px; } }
+.mode .eyebrow { color: inherit; }
+.mode h3 { color: var(--text); font-size: 1.875rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin-top: 8px; }
+.mode p:last-child { color: var(--text-muted); margin-top: 12px; }
+.modes-set { margin-top: 24px; max-width: 46rem; }
+.modes-set strong { color: var(--text); }
+
 /* ---------- Home: how it works ---------- */
 
 .steps { display: grid; gap: 40px; margin-top: 36px; }
@@ -435,6 +455,7 @@ mark {
 
 /* ---------- Home: drills ---------- */
 
+.section-note { margin-top: 12px; }
 .drills { margin-top: 28px; }
 .drill {
   display: grid;
@@ -456,6 +477,17 @@ mark {
   .drill-desc { order: 2; margin-top: 0; font-size: 1.1875rem; }
   .drill-label { order: 3; text-align: right; }
 }
+
+/* ---------- Home: learn from every miss ---------- */
+
+.miss { display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: center; padding: 28px 24px; }
+@media (min-width: 720px) { .miss { flex-wrap: nowrap; justify-content: space-between; padding: 48px; } }
+.miss-text { flex: 1 1 280px; min-width: 0; }
+.miss h3 { color: var(--text); font-size: 1.875rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin-top: 10px; }
+@media (min-width: 720px) { .miss h3 { font-size: 2.375rem; } }
+.miss-text p:last-child { margin-top: 14px; max-width: 34rem; }
+.miss-shot { width: 200px; margin: 0 auto; border: 2px solid var(--border); border-radius: 20px; }
+@media (min-width: 720px) { .miss-shot { flex: none; width: 250px; margin: 0; border-radius: 26px; } }
 
 /* ---------- Home: Hear it band ---------- */
 
