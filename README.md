@@ -11,7 +11,7 @@ CSP `<meta>` tag blocks them, so every style lives in `css/site.css`).
 | URL | File |
 | --- | --- |
 | `/` | `index.html` (landing page) |
-| `/beta/` | `beta/index.html` (how to join the beta; **hidden and `noindex` until stage 2**, see below) |
+| `/beta/` | `beta/index.html` (a redirect to `/` with a "the beta has ended" line and both store links; `noindex`, not in the nav, footers or sitemap; kept so old shared links still land somewhere) |
 | `/support/` | `support/index.html` |
 | `/es/` | `es/index.html` (Spanish home) |
 | `/es/soporte/` | `es/soporte/index.html` (Spanish support) |
@@ -26,20 +26,18 @@ Images are in `img/` (self-hosted WebP screenshots). There is no `og:image` yet:
 Every page repeats the same header and footer markup (there is no build step), so a change to the links is a find and
 replace across the eight HTML files. The lists:
 
-- **Header (desktop nav and phone menu, same links in both):** Home, Beta, Support, Privacy. The current page has
-  `aria-current="page"`. Only the Home page also shows the "Coming soon" pill.
+- **Header (desktop nav and phone menu, same links in both):** Home, Support, Privacy. The current page has
+  `aria-current="page"`.
   Home and Support also link to their other-language page ("Español" / "English"); the Spanish pages use Inicio, Soporte,
-  Privacidad, do not link to Beta, and point at the English privacy policy.
-- **Footer links (the current page's own link is left out):** Join the beta, Support, Privacy policy.
+  Privacidad, and point at the English privacy policy.
+- **Footer links (the current page's own link is left out):** Support, Privacy policy. The two Support pages also link to Google Play and the App Store.
 
-### Stage 1 and stage 2 for the Beta page
+### Store badges
 
-- **Stage 1 (now):** `/beta/` is built but not linked from the header, the footers or `sitemap.xml`, and carries
-  `<meta name="robots" content="noindex">`. Its two link pills still read `[PLAY OPT-IN LINK]` and `[TESTFLIGHT LINK]`.
-- **Stage 2 (when both links exist):** replace the two bracketed pills with real `<a class="link-pill" href="...">` links
-  (text "Become a tester on Google Play" and "Open the invite in TestFlight"), remove the `noindex` line, add "Beta" to the
-  header nav (and the phone menu) and "Join the beta" to the footers, and add `/beta/` to `sitemap.xml`.
-  Check: `grep -rnE "\[[A-Z][A-Z ,.-]+\]" --include="*.html" .` must find nothing.
+Home, `/es/` and the retired Beta page carry the official Google Play and App Store badges (`img/badge-*.svg`, English and
+Spanish, as downloaded from each store's badge page: do not recolour, crop or redraw them). They link to
+`https://play.google.com/store/apps/details?id=com.matthewjhammond.eartrainer` and `https://apps.apple.com/app/id6818489433`.
+If a store's badge rules change, download the new files and replace these four.
 
 ## Two languages
 
@@ -48,7 +46,6 @@ English page as `x-default`.
 
 ## After launch
 
-- Swap the "Coming soon" / "Próximamente" blocks for the official store badges, and retire `/beta/`.
 - When the Android beta ends, delete the testers' email addresses, as the policy says, and then take the beta sentence
   out of the policy.
 
