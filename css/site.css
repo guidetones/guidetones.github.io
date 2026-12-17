@@ -350,8 +350,8 @@ mark {
 @media (min-width: 720px) { .stores { flex-direction: row; flex-wrap: wrap; } }
 .badge { display: inline-block; line-height: 0; border-radius: 8px; }
 .badge img { display: block; width: auto; }
-.badge-play img { height: 64px; }
-.badge-apple img { height: 44px; }
+.badge-play img { height: 56px; }
+.badge-apple img { height: 56px; }
 .stores { align-items: flex-start; }
 @media (min-width: 720px) { .stores { align-items: center; } }
 
